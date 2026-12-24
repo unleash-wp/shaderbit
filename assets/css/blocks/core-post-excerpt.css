@@ -1,0 +1,14 @@
+.wp-block-post-excerpt > * {
+	margin-block: 0;
+}
+
+.wp-block-post-excerpt__more-text {
+	margin-block-start: 0.75rem;
+}
+
+.wp-block-read-more,
+.wp-block-post-excerpt__more-link {
+	font-weight: var(--wp--custom--text--strong);
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}

@@ -1,0 +1,55 @@
+:is(.shaderbit-projects, .is-style-projects) {
+	container-type: inline-size;
+}
+
+.is-style-projects > .wp-block-post {
+	margin-block: 0;
+}
+
+@media (max-width: 47.99rem) {
+	.is-style-projects > .wp-block-post + .wp-block-post {
+		margin-block-start: var(--wp--preset--spacing--40);
+	}
+}
+
+.is-style-projects > .wp-block-post > * + * {
+	margin-block-start: 0.5rem;
+}
+
+.shaderbit-projects .wp-block-image,
+.is-style-projects .wp-block-post-featured-image {
+	margin: 0;
+	overflow: clip;
+	border-radius: var(--wp--custom--radius--surface);
+}
+
+.shaderbit-projects .wp-block-image img,
+.is-style-projects .wp-block-post-featured-image img {
+	display: block;
+	width: 100%;
+	height: clamp(16rem, 36cqi, 34rem);
+	object-fit: cover;
+}
+
+@media (min-width: 48rem) {
+	.wp-block-group.shaderbit-projects,
+	.wp-block-post-template.is-style-projects {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40);
+	}
+
+	:is(.shaderbit-projects, .is-style-projects) > :is(.wp-block-group, .wp-block-post) {
+		grid-column: span 5;
+		width: auto;
+		margin-block: 0;
+	}
+
+	:is(.shaderbit-projects, .is-style-projects) > :is(:nth-child(4n + 1), :nth-child(4n)) {
+		grid-column: span 7;
+	}
+
+	:is(.shaderbit-projects, .is-style-projects) > :nth-child(odd):last-child {
+		grid-column: 1 / -1;
+	}
+}

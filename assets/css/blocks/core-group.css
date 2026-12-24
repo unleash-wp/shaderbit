@@ -1,0 +1,16 @@
+/* The color that runs into a button on hover, for each section style. */
+.is-style-section-soft {
+	--shaderbit-button-fill: var(--wp--preset--color--accent-4);
+	--shaderbit-button-fill-text: var(--wp--preset--color--base);
+}
+
+.is-style-section-brand {
+	--shaderbit-button-fill: var(--wp--preset--color--on-accent-3);
+	--shaderbit-button-fill-text: var(--wp--preset--color--accent-3);
+}
+
+.is-style-section-accent {
+	--shaderbit-button-fill: var(--wp--preset--color--accent-3);
+	--shaderbit-button-fill-text: var(--wp--preset--color--on-accent-3);
+	--wp--custom--text--quiet: color-mix(in srgb, currentcolor 90%, transparent);
+}

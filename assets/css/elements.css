@@ -1,0 +1,91 @@
+/* ITCSS layer: elements. */
+:where(h1, h2, h3, h4, h5, h6, blockquote) {
+	overflow-wrap: break-word;
+	text-wrap: balance;
+}
+
+:where(p, li, dd, figcaption, cite) {
+	text-wrap: balance;
+}
+
+:where(.wp-block-post-content) > :is(p, ul, ol),
+:where(.wp-block-comment-content) p {
+	text-wrap: pretty;
+}
+
+/* Plain HTML from the classic editor and from comments. */
+:where(pre) {
+	overflow-x: auto;
+}
+
+:where(:not(figure) > blockquote:not([class])) {
+	box-sizing: border-box;
+	padding-inline-start: 1.5rem;
+	margin-inline: 0;
+	border-inline-start: 2px solid var(--wp--preset--color--accent-4);
+}
+
+:where(:not(figure) > table:not([class])) {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+:where(:not(figure) > table:not([class])) :where(td, th) {
+	padding: 0.5rem 1rem 0.5rem 0;
+	text-align: start;
+	border-block-end: var(--wp--custom--line--width) solid var(--wp--custom--line--color);
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+	outline: 0.25rem solid currentcolor;
+	outline-offset: 0.25rem;
+}
+
+:where(input:not([type="submit"], [type="checkbox"], [type="radio"]), textarea, select) {
+	box-sizing: border-box;
+	padding: 0.75rem 1rem;
+	font: inherit;
+	color: inherit;
+	background: transparent;
+	border: 1px solid currentcolor;
+	border-radius: 0;
+}
+
+/* The second color runs in from the left. The colors can be set by a section. */
+.wp-element-button {
+	display: inline-flex;
+	gap: 1rem;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: 3.5rem;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	background-image: linear-gradient(var(--shaderbit-button-fill, var(--wp--preset--color--contrast)) 0 0);
+	background-repeat: no-repeat;
+	background-position: 100% 0;
+	background-size: 0 100%;
+}
+
+.wp-element-button:not(.has-text-color, .has-background):is(:hover, :focus-visible) {
+	color: var(--shaderbit-button-fill-text, var(--wp--preset--color--base));
+	background-position-x: 0;
+	background-size: 100% 100%;
+}
+
+/* A button with colors of its own keeps them. */
+.wp-element-button:is(.has-text-color, .has-background):hover {
+	text-decoration: underline;
+}
+
+.wp-element-button:focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: -0.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-element-button {
+		transition: background-size var(--wp--custom--motion--sweep) var(--wp--custom--motion--ease), color var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
+	}
+}

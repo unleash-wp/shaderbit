@@ -1,0 +1,124 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Blueprint",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Background",
+					"color": "#12304f"
+				},
+				{
+					"slug": "contrast",
+					"name": "Text",
+					"color": "#eaf1f7"
+				},
+				{
+					"slug": "accent-5",
+					"name": "Light section",
+					"color": "#1a3d61"
+				},
+				{
+					"slug": "accent-2",
+					"name": "Soft section",
+					"color": "#234a72"
+				},
+				{
+					"slug": "accent-3",
+					"name": "Brand",
+					"color": "#0b2138"
+				},
+				{
+					"slug": "on-accent-3",
+					"name": "Text on brand",
+					"color": "#eaf1f7"
+				},
+				{
+					"slug": "accent-1",
+					"name": "Accent",
+					"color": "#f2c14e"
+				},
+				{
+					"slug": "on-accent-1",
+					"name": "Text on accent",
+					"color": "#0b2138"
+				},
+				{
+					"slug": "accent-4",
+					"name": "Accent as text",
+					"color": "#f2c14e"
+				}
+			]
+		},
+		"custom": {
+			"title": {
+				"weight": "500",
+				"display": {
+					"weight": "400",
+					"line": "1.05"
+				},
+				"section": {
+					"weight": "400"
+				},
+				"tracking": "-0.02em"
+			},
+			"line": {
+				"color": "color-mix(in srgb, currentcolor 45%, transparent)"
+			}
+		},
+		"typography": {
+			"fontSizes": [
+				{
+					"slug": "x-small",
+					"name": "Notes",
+					"size": "0.875rem"
+				},
+				{
+					"slug": "small",
+					"name": "Small",
+					"size": "1rem"
+				},
+				{
+					"slug": "menu",
+					"name": "Menu",
+					"size": "1.125rem"
+				},
+				{
+					"slug": "medium",
+					"name": "Text",
+					"size": "1.25rem"
+				},
+				{
+					"slug": "large",
+					"name": "Small heading",
+					"size": "clamp(1.25rem, 2vw, 1.5rem)"
+				},
+				{
+					"slug": "card",
+					"name": "Card heading",
+					"size": "clamp(1.5rem, 2vw, 1.75rem)"
+				},
+				{
+					"slug": "x-large",
+					"name": "Heading beside a picture",
+					"size": "clamp(1.75rem, 3vw, 2.5rem)"
+				},
+				{
+					"slug": "xx-large",
+					"name": "Section heading",
+					"size": "clamp(2rem, 4.5vw, 4rem)"
+				},
+				{
+					"slug": "display",
+					"name": "Page title",
+					"size": "clamp(2.5rem, 5vw, 5rem)"
+				}
+			]
+		}
+	},
+	"styles": {
+		"css": ":root { color-scheme: dark; }"
+	}
+}

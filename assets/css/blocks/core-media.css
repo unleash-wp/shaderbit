@@ -1,0 +1,17 @@
+/* Captions and players. */
+:is(.wp-block-image, .wp-block-video, .wp-block-audio, .wp-block-embed, .wp-block-table, .wp-block-gallery) :where(figcaption) {
+	margin-block: 0.75rem 0;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: var(--wp--custom--text--list);
+	color: var(--wp--custom--text--quiet);
+	text-align: start;
+}
+
+.wp-block-audio audio {
+	width: 100%;
+}
+
+.wp-block-video video {
+	display: block;
+	width: 100%;
+}

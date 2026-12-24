@@ -1,0 +1,58 @@
+.wp-block-gallery.is-style-mosaic {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-auto-rows: 11rem;
+	gap: 1rem;
+}
+
+/* The id is part of the selector of WordPress that sets the width. */
+.wp-block-gallery.has-nested-images.is-style-mosaic figure.wp-block-image:not(#individual-image) {
+	width: auto;
+	margin: 0;
+	overflow: clip;
+}
+
+.wp-block-gallery.is-style-mosaic > .wp-block-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.wp-block-gallery.is-style-mosaic > .wp-block-image:nth-child(5n + 1) {
+	grid-row: span 2;
+	grid-column: span 2;
+}
+
+.wp-block-gallery.is-style-slider {
+	flex-wrap: nowrap;
+	padding-block-end: 1.5rem;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: thin;
+	scrollbar-color: currentcolor var(--wp--custom--line--color);
+}
+
+.wp-block-gallery.has-nested-images.is-style-slider figure.wp-block-image:not(#individual-image):not(:empty) {
+	flex: 0 0 auto;
+	width: min(85%, 48rem);
+	scroll-snap-align: start;
+}
+
+.wp-block-gallery.is-style-slider > .wp-block-image img {
+	width: 100%;
+	height: clamp(18rem, 40vw, 34rem);
+	object-fit: cover;
+}
+
+@media (min-width: 48rem) {
+	.wp-block-gallery.is-style-mosaic {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-auto-rows: clamp(12rem, 20vw, 19rem);
+		gap: 1.5rem;
+	}
+
+	.wp-block-gallery.is-style-mosaic > .wp-block-image:nth-child(5n) {
+		grid-column: span 2;
+	}
+}

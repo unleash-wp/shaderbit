@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Quiet",
+	"slug": "quiet",
+	"blockTypes": [
+		"core/paragraph",
+		"core/post-date",
+		"core/post-terms",
+		"core/post-excerpt"
+	],
+	"styles": {
+		"color": {
+			"text": "var:custom|text|quiet"
+		}
+	}
+}

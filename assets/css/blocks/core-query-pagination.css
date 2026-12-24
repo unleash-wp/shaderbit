@@ -1,0 +1,20 @@
+:is(.wp-block-query-pagination, .wp-block-comments-pagination) a {
+	text-decoration: none;
+}
+
+:is(.wp-block-query-pagination, .wp-block-comments-pagination) > *,
+:is(.wp-block-query-pagination, .wp-block-comments-pagination) .page-numbers {
+	padding-block: 0.5rem 0.25rem;
+	border-block-end: 2px solid transparent;
+}
+
+:is(.wp-block-query-pagination, .wp-block-comments-pagination) .page-numbers {
+	display: inline-block;
+	min-width: 2rem;
+	text-align: center;
+}
+
+:is(.wp-block-query-pagination, .wp-block-comments-pagination) .current,
+:is(.wp-block-query-pagination, .wp-block-comments-pagination) a:hover {
+	border-color: var(--wp--preset--color--accent-4);
+}

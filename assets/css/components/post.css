@@ -1,0 +1,147 @@
+/* The line with date, author and topic, and what follows a post. */
+.shaderbit-meta a,
+.wp-block-post-terms a,
+.shaderbit-neighbours a {
+	text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+	text-underline-offset: 0.25em;
+}
+
+:is(.shaderbit-meta, .wp-block-post-terms, .shaderbit-neighbours) a:hover {
+	text-decoration-color: currentcolor;
+}
+
+.shaderbit-meta {
+	color: var(--wp--custom--text--quiet);
+}
+
+.wp-block-group.shaderbit-after {
+	padding-block-end: var(--wp--preset--spacing--60);
+}
+
+.shaderbit-after + :where(.shaderbit-comments) {
+	padding-block-start: 0;
+}
+
+/* A post without comments and with closed comments leaves an empty group. */
+.shaderbit-comments:not(:has(*)) {
+	display: none;
+}
+
+.wp-block-post-terms.is-style-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.wp-block-post-terms.is-style-tags .wp-block-post-terms__separator {
+	display: none;
+}
+
+.wp-block-post-terms.is-style-tags a {
+	padding: 0.5rem 1rem;
+	text-decoration: none;
+	border: var(--wp--custom--line--width) solid var(--wp--custom--line--color);
+}
+
+.wp-block-post-terms.is-style-tags a:hover {
+	border-color: currentcolor;
+}
+
+.shaderbit-neighbours {
+	padding-block: var(--wp--preset--spacing--50);
+}
+
+.shaderbit-neighbours .post-navigation-link-previous,
+.shaderbit-neighbours .post-navigation-link-next {
+	flex: 1 1 50%;
+	font-size: var(--wp--preset--font-size--card);
+	font-weight: var(--wp--custom--title--weight);
+	line-height: var(--wp--custom--title--display--line);
+	letter-spacing: var(--wp--custom--title--tracking);
+	text-wrap: balance;
+}
+
+.shaderbit-neighbours .post-navigation-link-next {
+	text-align: end;
+}
+
+:is(.shaderbit-neighbours, .shaderbit-next) .post-navigation-link__label {
+	display: block;
+	margin-block-end: 0.75rem;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 400;
+	line-height: var(--wp--custom--text--list);
+	letter-spacing: 0;
+	color: var(--wp--custom--text--quiet);
+}
+
+.shaderbit-next {
+	position: relative;
+	padding-block: var(--wp--preset--spacing--50);
+}
+
+.shaderbit-next .wp-block-post-navigation-link {
+	font-size: var(--wp--preset--font-size--xx-large);
+	font-weight: var(--wp--custom--title--section--weight);
+	line-height: var(--wp--custom--title--display--line);
+	letter-spacing: var(--wp--custom--title--tracking);
+}
+
+.shaderbit-next:not(:has(a)) {
+	display: none;
+}
+
+.shaderbit-next a {
+	text-decoration: none;
+}
+
+.shaderbit-next a::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+}
+
+.shaderbit-next__inner {
+	position: relative;
+	padding-inline-end: 5rem;
+}
+
+/* A ring with an arrow at the end of the line. */
+.shaderbit-next__inner::before,
+.shaderbit-next__inner::after {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-end: 0;
+	box-sizing: border-box;
+	width: 3.5rem;
+	height: 3.5rem;
+	content: "";
+	border: var(--wp--custom--line--width) solid currentcolor;
+	border-radius: var(--wp--custom--radius--round);
+	translate: 0 -50%;
+}
+
+.shaderbit-next__inner::after {
+	inset-inline-end: 1.75rem;
+	width: 0.5rem;
+	height: 0.5rem;
+	border-width: 0;
+	border-block-start-width: 2px;
+	border-inline-end-width: 2px;
+	border-radius: 0;
+	rotate: calc(45deg * var(--shaderbit-way, 1));
+}
+
+.shaderbit-next:hover .shaderbit-next__inner::after {
+	translate: calc(0.25rem * var(--shaderbit-way, 1)) -50%;
+}
+
+@media (max-width: 37.5rem) {
+	.wp-block-group.shaderbit-neighbours {
+		flex-wrap: wrap;
+	}
+
+	.shaderbit-neighbours > * {
+		flex-basis: 100%;
+	}
+}

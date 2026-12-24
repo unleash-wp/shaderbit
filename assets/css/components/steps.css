@@ -1,0 +1,26 @@
+/* The line stands in the middle of the gap. The first one of a row is cut off. */
+.wp-block-group.shaderbit-steps {
+	overflow: clip;
+}
+
+.shaderbit-steps > * {
+	position: relative;
+}
+
+.shaderbit-steps > *::before {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: calc(var(--wp--preset--spacing--50) / -2);
+	content: "";
+	border-inline-start: var(--wp--custom--line--width) solid var(--wp--custom--line--color);
+}
+
+@media (min-width: 37.5rem) and (max-width: 63.99rem) {
+	.wp-block-group.shaderbit-steps:has(> :nth-child(4):last-child) {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.shaderbit-steps .wp-block-icon {
+	margin-inline-start: -0.5rem;
+}

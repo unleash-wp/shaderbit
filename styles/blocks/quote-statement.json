@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Statement",
+	"slug": "statement",
+	"blockTypes": [
+		"core/quote"
+	],
+	"styles": {
+		"typography": {
+			"fontFamily": "var:custom|title|font",
+			"fontSize": "var:preset|font-size|xx-large",
+			"fontWeight": "var:custom|title|section|weight",
+			"lineHeight": "var:custom|title|display|line",
+			"letterSpacing": "var:custom|title|tracking"
+		}
+	}
+}

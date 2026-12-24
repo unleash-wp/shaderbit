@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Plain",
+	"slug": "plain",
+	"blockTypes": [
+		"core/list"
+	],
+	"styles": {
+		"color": {
+			"text": "var:custom|text|quiet"
+		},
+		"css": "padding-inline-start: 0; list-style: none;"
+	}
+}

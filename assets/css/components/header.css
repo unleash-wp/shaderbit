@@ -1,0 +1,172 @@
+/* The template part is the parent, so it has to be the sticky element. */
+.wp-block-template-part:has(> .shaderbit-header) {
+	position: sticky;
+	inset-block-start: var(--wp-admin--admin-bar--position-offset, 0rem);
+	z-index: 100;
+}
+
+.shaderbit-header {
+	--shaderbit-arrow: none;
+}
+
+.wp-block-group.shaderbit-header__inner {
+	box-sizing: border-box;
+	min-height: 5rem;
+	padding-block: 0.75rem;
+}
+
+.shaderbit-header__inner .wp-block-site-title {
+	white-space: nowrap;
+}
+
+.shaderbit-header .wp-block-button__link {
+	white-space: nowrap;
+	min-height: 2.75rem;
+	padding: 0.5rem 1.25rem;
+}
+
+/* The bar lies on the picture and gets its ground as soon as the page moves. */
+.wp-block-template-part:has(> .shaderbit-header--over) {
+	position: absolute;
+	inset-inline: 0;
+}
+
+.wp-block-group.shaderbit-header--over {
+	background-color: transparent;
+}
+
+@supports (animation-timeline: scroll()) {
+	.wp-block-template-part:has(> .shaderbit-header--over) {
+		position: sticky;
+		height: 0;
+	}
+
+	.wp-block-group.shaderbit-header--over {
+		animation: shaderbit-ground linear both;
+		animation-timeline: scroll(root);
+		animation-range: 4rem 12rem;
+	}
+
+	@keyframes shaderbit-ground {
+		to {
+			background-color: var(--wp--preset--color--accent-3);
+		}
+	}
+}
+
+@supports (animation-timeline: scroll()) {
+	.shaderbit-header:not(.shaderbit-header--over) {
+		animation: shaderbit-lift linear both;
+		animation-timeline: scroll(root);
+		animation-range: 0rem 4rem;
+	}
+
+	@keyframes shaderbit-lift {
+		to {
+			box-shadow: var(--wp--preset--shadow--header);
+		}
+	}
+}
+
+.shaderbit-header__nav .wp-block-navigation__responsive-container.is-menu-open {
+	inset-inline-start: auto;
+	box-sizing: border-box;
+	width: min(26rem, 88vw);
+	padding: 1.25rem var(--wp--preset--spacing--40) var(--wp--preset--spacing--40);
+	color: var(--wp--preset--color--contrast);
+	background-color: var(--wp--preset--color--base);
+	box-shadow: 0 0 0 100vw color-mix(in srgb, var(--wp--preset--color--accent-3) 60%, transparent);
+}
+
+.shaderbit-header__nav .is-menu-open :is(.wp-block-navigation__responsive-container-content, .wp-block-navigation__container, .wp-block-page-list) {
+	gap: 0;
+	align-items: stretch;
+	width: 100%;
+}
+
+.shaderbit-header__nav .is-menu-open .wp-block-navigation-item {
+	align-items: stretch;
+	width: 100%;
+	border-block-end: var(--wp--custom--line--width) solid var(--wp--custom--line--color);
+}
+
+.shaderbit-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item .wp-block-navigation-item__content {
+	padding-block: 1rem;
+	font-size: var(--wp--preset--font-size--x-large);
+	line-height: var(--wp--custom--title--display--line);
+	letter-spacing: var(--wp--custom--title--tracking);
+}
+
+.shaderbit-header__nav .is-menu-open .wp-block-navigation__submenu-container {
+	width: 100%;
+	padding: 0 0 0.75rem;
+	color: inherit;
+	background: none;
+}
+
+.shaderbit-header__nav .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item {
+	border: 0;
+}
+
+.shaderbit-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item .wp-block-navigation-item__content {
+	padding: 0.5rem 0;
+	font-size: var(--wp--preset--font-size--large);
+}
+
+/* Core opens the row at 600 pixels. The row needs more room next to the button. */
+@media (max-width: 63.99rem) {
+	.wp-block-navigation.shaderbit-header__nav .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: grid;
+	}
+
+	.wp-block-navigation.shaderbit-header__nav .wp-block-navigation__responsive-container:not(.hidden-by-default, .is-menu-open) {
+		display: none;
+	}
+
+	.shaderbit-header__nav {
+		order: 1;
+	}
+
+	.wp-block-group > .wp-block-buttons.shaderbit-header__action {
+		margin-inline-start: auto;
+	}
+}
+
+@media (max-width: 37.5rem) {
+	.wp-block-buttons.shaderbit-header__action {
+		display: none;
+	}
+}
+
+@media (min-width: 64rem) {
+	.wp-block-group.shaderbit-header__inner {
+		display: grid;
+		grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+	}
+
+	.shaderbit-header__inner > :last-child {
+		justify-self: end;
+	}
+
+	.wp-block-group.shaderbit-header__inner--centered {
+		grid-template-columns: 1fr;
+		justify-items: center;
+		padding-block: 1.25rem 0.75rem;
+	}
+
+	.shaderbit-header__inner--centered > :last-child {
+		justify-self: center;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.shaderbit-header__nav .wp-block-navigation__responsive-container.is-menu-open {
+		animation: shaderbit-drawer var(--wp--custom--motion--sweep) var(--wp--custom--motion--ease-out);
+	}
+
+	@keyframes shaderbit-drawer {
+		from {
+			translate: calc(100% * var(--shaderbit-way, 1)) 0;
+		}
+	}
+}

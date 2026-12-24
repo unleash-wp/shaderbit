@@ -1,0 +1,28 @@
+.wp-block-avatar img,
+.wp-block-post-author__avatar img {
+	display: block;
+	border-radius: var(--wp--custom--radius--round);
+}
+
+.wp-block-post-author {
+	gap: 1rem;
+	align-items: center;
+}
+
+.wp-block-post-author__avatar {
+	margin: 0;
+}
+
+.wp-block-post-author__byline,
+.wp-block-post-author__bio {
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--custom--text--quiet);
+}
+
+.wp-block-post-author__name {
+	font-weight: var(--wp--custom--text--strong);
+}
+
+.wp-block-post-author__bio {
+	margin-block: 0.25rem 0;
+}

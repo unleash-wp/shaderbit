@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Brand",
+	"slug": "section-brand",
+	"blockTypes": [
+		"core/group",
+		"core/columns",
+		"core/column"
+	],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|accent-3",
+			"text": "var:preset|color|on-accent-3"
+		},
+		"elements": {
+			"button": {
+				"color": {
+					"background": "var:preset|color|accent-1",
+					"text": "var:preset|color|on-accent-1"
+				}
+			}
+		},
+		"css": "color-scheme: dark;"
+	}
+}

@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "System fonts",
+	"settings": {
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "System",
+					"fontFamily": "system-ui, sans-serif"
+				},
+				{
+					"slug": "display",
+					"name": "Headings",
+					"fontFamily": "system-ui, sans-serif"
+				}
+			]
+		}
+	},
+	"styles": {
+		"typography": {
+			"fontFamily": "var:preset|font-family|body"
+		}
+	}
+}

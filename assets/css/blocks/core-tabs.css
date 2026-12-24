@@ -1,0 +1,20 @@
+/* The tabs block is part of WordPress since version 7.1. */
+.wp-block-tab-list {
+	gap: 0.5rem 2rem;
+	border-block-end: var(--wp--custom--line--width) solid var(--wp--custom--line--color);
+}
+
+.wp-block-tab-list button {
+	padding: 0.75rem 0;
+	font-weight: var(--wp--custom--text--strong);
+	color: var(--wp--custom--text--quiet);
+}
+
+.wp-block-tab-list button:is(:hover, [aria-selected="true"]) {
+	color: inherit;
+}
+
+.wp-block-tab-list button[aria-selected="true"]::before {
+	bottom: -1px;
+	border-color: var(--wp--preset--color--accent-4);
+}

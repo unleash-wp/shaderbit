@@ -1,0 +1,31 @@
+.shaderbit-intro {
+	padding-block: var(--wp--preset--spacing--50);
+}
+
+.shaderbit-intro + .shaderbit-section:not(.has-background, [class*="is-style-section-"]) {
+	padding-block-start: var(--wp--preset--spacing--50);
+}
+
+.shaderbit-intro .shaderbit-intro__picture:is(.wp-block-image, .wp-block-post-featured-image) img {
+	width: 100%;
+	height: clamp(18rem, 60vh, 28rem);
+	object-fit: cover;
+}
+
+/* A page pattern brings its own opening. Then the title of the template is left out. */
+main:has(.wp-block-post-content :is(.shaderbit-intro, .shaderbit-hero)) > .shaderbit-intro {
+	display: none;
+}
+
+/* Text of a page starts and ends with room, a section brings its own. */
+main > .wp-block-post-content > :last-child:not(.alignfull) {
+	margin-block-end: var(--wp--preset--spacing--60);
+}
+
+main > .wp-block-post-content > .alignfull:not(:first-child) {
+	margin-block-start: var(--wp--preset--spacing--60);
+}
+
+main > .wp-block-post-content > .alignfull + .alignfull {
+	margin-block-start: 0;
+}

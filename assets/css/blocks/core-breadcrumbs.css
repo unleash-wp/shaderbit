@@ -1,0 +1,20 @@
+.wp-block-breadcrumbs li {
+	max-width: 100%;
+	line-height: 1.5rem;
+	overflow-wrap: anywhere;
+}
+
+.wp-block-breadcrumbs a {
+	display: inline-block;
+	min-height: 1.5rem;
+	color: var(--wp--custom--text--quiet);
+	text-decoration: none;
+}
+
+.wp-block-breadcrumbs a:hover {
+	text-decoration: underline;
+}
+
+.wp-block-breadcrumbs [aria-current] {
+	font-weight: var(--wp--custom--text--strong);
+}

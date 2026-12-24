@@ -1,0 +1,20 @@
+.wp-block-media-text {
+	column-gap: clamp(2.5rem, 6vw, 7rem);
+}
+
+.wp-block-media-text > .wp-block-media-text__content {
+	padding-inline: 0;
+}
+
+.wp-block-media-text__media img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: var(--wp--custom--radius--surface);
+}
+
+@media (max-width: 37.5rem) {
+	.wp-block-media-text.is-stacked-on-mobile {
+		row-gap: var(--wp--preset--spacing--40);
+	}
+}

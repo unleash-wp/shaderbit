@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Day",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Background",
+					"color": "light-dark(#ffffff, #121212)"
+				},
+				{
+					"slug": "contrast",
+					"name": "Text",
+					"color": "light-dark(#171717, #f3f3f0)"
+				},
+				{
+					"slug": "accent-5",
+					"name": "Light section",
+					"color": "light-dark(#e9e9e6, #232322)"
+				},
+				{
+					"slug": "accent-2",
+					"name": "Soft section",
+					"color": "light-dark(#d9d9d4, #30302e)"
+				},
+				{
+					"slug": "accent-3",
+					"name": "Brand",
+					"color": "#1b1b1a"
+				},
+				{
+					"slug": "on-accent-3",
+					"name": "Text on brand",
+					"color": "#f3f3f0"
+				},
+				{
+					"slug": "accent-1",
+					"name": "Accent",
+					"color": "#b23a22"
+				},
+				{
+					"slug": "on-accent-1",
+					"name": "Text on accent",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "accent-4",
+					"name": "Accent as text",
+					"color": "light-dark(#b23a22, #e8694c)"
+				}
+			]
+		}
+	},
+	"styles": {
+		"css": ":root { color-scheme: light; }"
+	}
+}

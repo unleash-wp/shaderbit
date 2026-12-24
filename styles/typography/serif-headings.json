@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Serif headings",
+	"settings": {
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "Instrument Sans",
+					"fontFamily": "\"Instrument Sans\", \"Instrument Sans Fallback\", system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Instrument Sans",
+							"fontWeight": "400 700",
+							"fontStyle": "normal",
+							"fontStretch": "100%",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/instrument-sans.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "display",
+					"name": "Headings",
+					"fontFamily": "Charter, \"Bitstream Charter\", \"Sitka Text\", Cambria, Georgia, serif"
+				}
+			]
+		}
+	},
+	"styles": {
+		"typography": {
+			"fontFamily": "var:preset|font-family|body"
+		}
+	}
+}

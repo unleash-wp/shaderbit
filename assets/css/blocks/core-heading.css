@@ -1,0 +1,13 @@
+/* The two large sizes are drawn lighter than small headings. */
+:is(.wp-block-heading, .wp-block-post-title, .wp-block-query-title).has-display-font-size {
+	font-weight: var(--wp--custom--title--display--weight);
+	line-height: var(--wp--custom--title--display--line);
+}
+
+:is(.wp-block-heading, .wp-block-post-title, .wp-block-query-title):is(.has-xx-large-font-size, .has-x-large-font-size) {
+	font-weight: var(--wp--custom--title--section--weight);
+}
+
+:is(.wp-block-heading, .wp-block-post-title) a:not(.wp-element-button) {
+	text-decoration: none;
+}

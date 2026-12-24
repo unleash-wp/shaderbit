@@ -1,0 +1,60 @@
+/* Code, quotes, lists and other text blocks. */
+:is(.wp-block-code, .wp-block-preformatted, .wp-block-verse) {
+	overflow-x: auto;
+	line-height: var(--wp--custom--text--line);
+}
+
+:where(p, li, td, dd) > code,
+kbd {
+	padding: 0.25rem 0.5rem;
+	font-size: 0.875em;
+	background: var(--wp--preset--color--accent-5);
+}
+
+:where(ul, ol).wp-block-list {
+	padding-inline-start: 1.5rem;
+}
+
+.wp-block-list li + li,
+.wp-block-list li > .wp-block-list {
+	margin-block-start: 0.5rem;
+}
+
+.wp-block-list li::marker {
+	color: var(--wp--preset--color--accent-4);
+}
+
+.wp-block-quote > * {
+	margin-block: 0;
+}
+
+.wp-block-quote > * + * {
+	margin-block-start: 1rem;
+}
+
+.wp-block-quote:not([class*="is-style-"], .has-text-align-center, .has-text-align-right) {
+	padding-inline-start: 1.5rem;
+	border-inline-start: 2px solid var(--wp--preset--color--accent-4);
+}
+
+.wp-block-pullquote {
+	text-align: start;
+}
+
+.wp-block-pullquote cite {
+	margin-block-start: 1.5rem;
+	font-size: var(--wp--preset--font-size--small);
+	font-style: normal;
+	font-weight: var(--wp--custom--text--strong);
+	line-height: var(--wp--custom--text--list);
+	letter-spacing: 0;
+}
+
+.has-drop-cap:not(:focus)::first-letter {
+	margin-block-start: 0.05em;
+	margin-inline-end: 0.1em;
+	font-family: var(--wp--custom--title--font);
+	font-size: 4em;
+	font-weight: var(--wp--custom--title--weight);
+	line-height: 0.8;
+}

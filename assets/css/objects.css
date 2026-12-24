@@ -1,0 +1,63 @@
+/* ITCSS layer: objects. Layout without a look of its own. */
+.wp-block-group.shaderbit-section {
+	margin-block: 0;
+}
+
+/* Zero specificity, so that a padding set in the editor always wins. */
+:where(.shaderbit-section) {
+	padding-block: var(--wp--preset--spacing--60);
+}
+
+/* Two sections on the color of the page share the space between them. */
+:where(.shaderbit-section:not(.has-background, [class*="is-style-section-"]) + .shaderbit-section:not(.has-background, [class*="is-style-section-"])) {
+	padding-block-start: 0;
+}
+
+/* A picture beside the text starts where the text starts and not at the edge of the window. */
+.is-layout-constrained > .alignleft:not([class*="__"]) {
+	margin-inline-start: max(0px, 50% - var(--wp--style--global--content-size) / 2);
+	margin-inline-end: 2rem;
+}
+
+.is-layout-constrained > .alignright:not([class*="__"]) {
+	margin-inline-start: 2rem;
+	margin-inline-end: max(0px, 50% - var(--wp--style--global--content-size) / 2);
+}
+
+.is-layout-constrained > :is(.alignwide, .alignfull, .wp-block-gallery, .wp-block-separator) {
+	clear: both;
+}
+
+.shaderbit-lines > * {
+	padding-block: var(--wp--preset--spacing--40);
+	margin-block: 0;
+	border-block-start: var(--wp--custom--line--width) solid var(--wp--custom--line--color);
+}
+
+/* Stacked columns get a lower picture, so that the rows stay together. */
+@media (min-width: 37.5rem) and (max-width: 48.87rem) {
+	.shaderbit-lines > .wp-block-columns img {
+		height: 12rem;
+		object-fit: cover;
+	}
+}
+
+.shaderbit-lines--open > :first-child {
+	border-block-start: 0;
+}
+
+.wp-block-group.shaderbit-scroller {
+	grid-template-columns: none;
+	grid-auto-columns: max(15rem, 26%);
+	grid-auto-flow: column;
+	padding-block-end: 2rem;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x proximity;
+	scrollbar-width: thin;
+	scrollbar-color: currentcolor var(--wp--custom--line--color);
+}
+
+.shaderbit-scroller > * {
+	scroll-snap-align: start;
+}

@@ -1,0 +1,23 @@
+.wp-block-site-title.is-style-mark {
+	--shaderbit-ink: linear-gradient(currentcolor 0 0);
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+}
+
+/* A floor plan with one lit room, drawn with the colors of the theme. */
+.wp-block-site-title.is-style-mark::before {
+	flex: none;
+	width: 2rem;
+	height: 2rem;
+	content: "";
+	background:
+		var(--shaderbit-ink) 0 0 / 22% 100% no-repeat,
+		var(--shaderbit-ink) 0 0 / 100% 22% no-repeat,
+		var(--shaderbit-ink) 0 100% / 78% 22% no-repeat,
+		linear-gradient(var(--wp--preset--color--accent-4) 0 0) 53% 50% / 41% 22% no-repeat;
+}
+
+.wp-block-site-logo + .wp-block-site-title.is-style-mark::before {
+	content: none;
+}

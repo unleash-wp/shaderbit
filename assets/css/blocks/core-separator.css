@@ -1,0 +1,14 @@
+.wp-block-separator:not(.is-style-dots) {
+	height: 0;
+	border-color: var(--wp--custom--line--color);
+}
+
+.wp-block-separator:not(.is-style-wide, .is-style-dots, .alignwide, .alignfull) {
+	width: 7rem;
+	border-color: currentcolor;
+}
+
+.wp-block-separator.is-style-dots::before {
+	font-family: inherit;
+	letter-spacing: 1em;
+}

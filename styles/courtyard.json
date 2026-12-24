@@ -1,0 +1,101 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Courtyard",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Background",
+					"color": "light-dark(#ffffff, #101614)"
+				},
+				{
+					"slug": "contrast",
+					"name": "Text",
+					"color": "light-dark(#16211d, #edf2ef)"
+				},
+				{
+					"slug": "accent-5",
+					"name": "Light section",
+					"color": "light-dark(#e4ebe7, #1c2622)"
+				},
+				{
+					"slug": "accent-2",
+					"name": "Soft section",
+					"color": "light-dark(#cfdbd5, #293631)"
+				},
+				{
+					"slug": "accent-3",
+					"name": "Brand",
+					"color": "light-dark(#173a2f, #15302a)"
+				},
+				{
+					"slug": "on-accent-3",
+					"name": "Text on brand",
+					"color": "#f1f6f3"
+				},
+				{
+					"slug": "accent-1",
+					"name": "Accent",
+					"color": "light-dark(#2c6b52, #2c6b52)"
+				},
+				{
+					"slug": "on-accent-1",
+					"name": "Text on accent",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "accent-4",
+					"name": "Accent as text",
+					"color": "light-dark(#246049, #86c9ab)"
+				}
+			]
+		},
+		"custom": {
+			"title": {
+				"weight": "600",
+				"display": {
+					"weight": "500",
+					"line": "1.15"
+				},
+				"section": {
+					"weight": "500"
+				},
+				"tracking": "-0.01em"
+			},
+			"button": {
+				"radius": "2rem"
+			},
+			"radius": {
+				"surface": "1rem"
+			}
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "Instrument Sans",
+					"fontFamily": "\"Instrument Sans\", \"Instrument Sans Fallback\", system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Instrument Sans",
+							"fontWeight": "400 700",
+							"fontStyle": "normal",
+							"fontStretch": "100%",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/instrument-sans.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "display",
+					"name": "Headings",
+					"fontFamily": "Charter, \"Bitstream Charter\", \"Sitka Text\", Cambria, Georgia, serif"
+				}
+			]
+		}
+	}
+}

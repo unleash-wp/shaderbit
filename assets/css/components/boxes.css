@@ -1,0 +1,126 @@
+.shaderbit-box {
+	position: relative;
+	box-sizing: border-box;
+	min-height: 17rem;
+	margin-block: 0;
+	overflow: clip;
+	border-radius: var(--wp--custom--radius--surface);
+}
+
+.shaderbit-box:not(.wp-block-cover),
+.shaderbit-box > .wp-block-cover__inner-container {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	padding: clamp(1.5rem, 2vw, 2rem);
+}
+
+.wp-block-cover.shaderbit-box {
+	align-items: stretch;
+	padding: 0;
+}
+
+.shaderbit-box > .wp-block-cover__inner-container {
+	box-sizing: border-box;
+	width: 100%;
+}
+
+:is(.shaderbit-box, .shaderbit-box > .wp-block-cover__inner-container) > :where(p, h2, h3, div) {
+	margin-block: 0;
+}
+
+/* The text stands at the foot and leaves room for the arrow. */
+:is(.shaderbit-box, .shaderbit-box > .wp-block-cover__inner-container) > p:last-child {
+	max-width: 24rem;
+	padding-inline-end: 2.5rem;
+	margin-block-start: auto;
+}
+
+/* The whole box can be clicked. */
+.shaderbit-box a::after {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	content: "";
+}
+
+.shaderbit-box a:focus-visible {
+	outline: 0;
+}
+
+.shaderbit-box a:focus-visible::after {
+	outline: 0.25rem solid currentcolor;
+	outline-offset: -0.5rem;
+}
+
+.shaderbit-box:has(a)::after {
+	position: absolute;
+	inset-block-end: 2.25rem;
+	inset-inline-end: 2.25rem;
+	z-index: 1;
+	width: 0.75rem;
+	height: 0.75rem;
+	content: "";
+	border: 0 solid currentcolor;
+	border-block-start-width: 2px;
+	border-inline-end-width: 2px;
+	rotate: calc(45deg * var(--shaderbit-way, 1));
+}
+
+.shaderbit-box:hover::after {
+	translate: calc(0.25rem * var(--shaderbit-way, 1)) 0;
+}
+
+@media (max-width: 63.99rem) {
+	.shaderbit-boxes > :nth-child(odd):last-child {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (min-width: 64rem) {
+	.wp-block-group.shaderbit-boxes {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		grid-auto-rows: minmax(17rem, auto);
+	}
+
+	/* Every row of boxes fills the width, however many there are. */
+	.shaderbit-boxes > :nth-child(5n + 1) {
+		grid-row: span 2;
+		grid-column: span 7;
+	}
+
+	.shaderbit-boxes > :is(:nth-child(5n + 2), :nth-child(5n + 3)) {
+		grid-column: span 5;
+	}
+
+	.shaderbit-boxes > :nth-child(5n + 2):last-child {
+		grid-row: span 2;
+	}
+
+	.shaderbit-boxes > :nth-child(5n + 4) {
+		grid-column: span 4;
+	}
+
+	.shaderbit-boxes > :nth-child(5n) {
+		grid-column: span 8;
+	}
+
+	.shaderbit-boxes > :is(:nth-child(5n + 1), :nth-child(5n + 4)):last-child {
+		grid-row: auto;
+		grid-column: 1 / -1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.shaderbit-box::after {
+		transition: translate var(--wp--custom--motion--fast) var(--wp--custom--motion--ease-out);
+	}
+
+	.shaderbit-box > .wp-block-cover__image-background {
+		transition: scale var(--wp--custom--motion--slow) var(--wp--custom--motion--ease-out);
+	}
+
+	.shaderbit-box:hover > .wp-block-cover__image-background {
+		scale: 1.06;
+	}
+}

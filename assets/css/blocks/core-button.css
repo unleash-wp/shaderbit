@@ -1,0 +1,46 @@
+.wp-block-button__link {
+	text-wrap: balance;
+}
+
+.wp-block-button__link:not([href^="tel:"], [href^="mailto:"])::after {
+	flex: none;
+	width: 0.5rem;
+	height: 0.5rem;
+	content: var(--shaderbit-arrow, "");
+	border: 0 solid currentcolor;
+	border-block-start-width: 2px;
+	border-inline-end-width: 2px;
+	rotate: calc(45deg * var(--shaderbit-way, 1));
+}
+
+.wp-block-button__link:is(:hover, :focus-visible)::after {
+	translate: calc(0.25rem * var(--shaderbit-way, 1)) 0;
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	color: currentcolor;
+	background-color: transparent;
+	border: 1px solid color-mix(in srgb, currentcolor 50%, transparent);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:not(.has-text-color, .has-background):is(:hover, :focus-visible) {
+	color: var(--shaderbit-button-fill-text, var(--wp--preset--color--base));
+	border-color: transparent;
+}
+
+@media (max-width: 37.5rem) {
+	.wp-block-buttons:not(.shaderbit-header__action) > .wp-block-button:not(:only-child) {
+		width: 100%;
+	}
+
+	.wp-block-buttons > .wp-block-button:not(:only-child) > .wp-block-button__link {
+		justify-content: space-between;
+		width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-button__link::after {
+		transition: translate var(--wp--custom--motion--fast) var(--wp--custom--motion--ease-out);
+	}
+}

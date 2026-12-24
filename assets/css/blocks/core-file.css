@@ -1,0 +1,31 @@
+.wp-block-file {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	align-items: center;
+	justify-content: space-between;
+	padding-block: 1rem;
+	margin-block-end: 0;
+	border-block: var(--wp--custom--line--width) solid var(--wp--custom--line--color);
+}
+
+:root .wp-block-file:not(.wp-element-button) {
+	font-size: inherit;
+}
+
+.wp-block-file .wp-block-file__embed {
+	flex: 0 0 100%;
+	margin: 0;
+}
+
+/* WordPress makes the button round and fades it on hover. It looks like every other button here. */
+.wp-block-file .wp-block-file__button {
+	padding: var(--wp--custom--button--padding-block) var(--wp--custom--button--padding-inline);
+	margin: 0;
+	border-radius: var(--wp--custom--button--radius);
+	opacity: 1;
+}
+
+.wp-block-file .wp-block-file__button:is(:hover, :focus-visible) {
+	color: var(--shaderbit-button-fill-text, var(--wp--preset--color--base));
+}
