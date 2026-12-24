@@ -30,7 +30,7 @@
 
 <!-- wp:group {"className":"shaderbit-collage__text","layout":{"type":"default"}} -->
 <div class="wp-block-group shaderbit-collage__text"><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Before, a lift was the only way between the halls. Now a stair winds through the middle, wide enough to stop and look around.', 'shaderbit' ); ?></p>
+<p><?php esc_html_e( 'Before, an elevator was the only way between the halls. Now a stair winds through the middle, wide enough to stop and look around.', 'shaderbit' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->

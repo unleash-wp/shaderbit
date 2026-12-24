@@ -134,7 +134,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Joiners we know', 'shaderbit' ); ?></li>
+<li><?php esc_html_e( 'Carpenters we know', 'shaderbit' ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:column -->

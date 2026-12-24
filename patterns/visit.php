@@ -17,11 +17,11 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Take the tram to Bridge Street and walk towards the river. The office is in the old bakery with the wide window.', 'shaderbit' ); ?></p>
+<p><?php esc_html_e( 'Take the tram to Bridge Street and walk toward the river. The office is in the old bakery with the wide window.', 'shaderbit' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'There is a lift, and room for bicycles in the yard. Bring your plans if you have some. A photo of the place is enough too.', 'shaderbit' ); ?></p>
+<p><?php esc_html_e( 'There is an elevator, and room for bicycles in the yard. Bring your plans if you have some. A photo of the place is enough too.', 'shaderbit' ); ?></p>
 <!-- /wp:paragraph --></div></div>
 <!-- /wp:media-text --></div>
 <!-- /wp:group -->
