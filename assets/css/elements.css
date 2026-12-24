@@ -1,6 +1,6 @@
 /* ITCSS layer: elements. */
 :where(h1, h2, h3, h4, h5, h6, blockquote) {
-	overflow-wrap: break-word;
+	overflow-wrap: anywhere;
 	text-wrap: balance;
 }
 

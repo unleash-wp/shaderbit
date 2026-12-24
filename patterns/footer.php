@@ -114,7 +114,7 @@
 <!-- /wp:group -->
 
 <!-- wp:navigation {"overlayMenu":"never","style":{"spacing":{"blockGap":"1.5rem"}},"fontSize":"small","layout":{"type":"flex"},"ariaLabel":"<?php esc_attr_e( 'Legal', 'shaderbit' ); ?>"} -->
-<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Imprint', 'shaderbit' ); ?>","url":"#"} /-->
+<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Legal notice', 'shaderbit' ); ?>","url":"#"} /-->
 
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Privacy policy', 'shaderbit' ); ?>","url":"#"} /-->
 <!-- /wp:navigation --></div>

@@ -15,8 +15,21 @@
 	padding-block: 0.75rem;
 }
 
+/* A long site name breaks into lines and leaves the menu and the button in place. */
 .shaderbit-header__inner .wp-block-site-title {
-	white-space: nowrap;
+	min-width: 0;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+	text-wrap: balance;
+}
+
+.shaderbit-header__inner > .wp-block-group {
+	min-width: 0;
+	max-width: 18rem;
+}
+
+.shaderbit-header :is(.wp-block-navigation__responsive-container-open, .shaderbit-header__action) {
+	flex: none;
 }
 
 .shaderbit-header .wp-block-button__link {
@@ -25,23 +38,33 @@
 	padding: 0.5rem 1.25rem;
 }
 
-/* The bar lies on the picture and gets its ground as soon as the page moves. */
-.wp-block-template-part:has(> .shaderbit-header--over) {
+@media (min-width: 37.5rem) {
+	.wp-block-navigation.shaderbit-header__nav :is(.wp-block-navigation__container, .wp-block-page-list) {
+		row-gap: 0.25rem;
+	}
+}
+
+.wp-block-template-part:has(> .shaderbit-header--over) + main .wp-block-post-content:not(:has(> .alignfull:first-child)) {
+	padding-block-start: var(--wp--preset--spacing--60);
+}
+
+/* If the page starts with a picture, the bar lies on it and gets its ground as soon as the page moves. */
+.wp-block-template-part:has(> .shaderbit-header--over):has(+ main > .wp-block-cover:first-child, + main .wp-block-post-content > .wp-block-cover:first-child) {
 	position: absolute;
 	inset-inline: 0;
 }
 
-.wp-block-group.shaderbit-header--over {
+.wp-block-template-part:has(+ main > .wp-block-cover:first-child, + main .wp-block-post-content > .wp-block-cover:first-child) > .shaderbit-header--over {
 	background-color: transparent;
 }
 
 @supports (animation-timeline: scroll()) {
-	.wp-block-template-part:has(> .shaderbit-header--over) {
+	.wp-block-template-part:has(> .shaderbit-header--over):has(+ main > .wp-block-cover:first-child, + main .wp-block-post-content > .wp-block-cover:first-child) {
 		position: sticky;
 		height: 0;
 	}
 
-	.wp-block-group.shaderbit-header--over {
+	.wp-block-template-part:has(+ main > .wp-block-cover:first-child, + main .wp-block-post-content > .wp-block-cover:first-child) > .shaderbit-header--over {
 		animation: shaderbit-ground linear both;
 		animation-timeline: scroll(root);
 		animation-range: 4rem 12rem;
