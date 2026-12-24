@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Petrol",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Background",
+					"color": "light-dark(#ffffff, #0f1516)"
+				},
+				{
+					"slug": "contrast",
+					"name": "Text",
+					"color": "light-dark(#132022, #ebf3f4)"
+				},
+				{
+					"slug": "accent-5",
+					"name": "Light section",
+					"color": "light-dark(#e2ecec, #1a2526)"
+				},
+				{
+					"slug": "accent-2",
+					"name": "Soft section",
+					"color": "light-dark(#cbdcdd, #273638)"
+				},
+				{
+					"slug": "accent-3",
+					"name": "Brand",
+					"color": "#10363b"
+				},
+				{
+					"slug": "on-accent-3",
+					"name": "Text on brand",
+					"color": "#eff7f8"
+				},
+				{
+					"slug": "accent-1",
+					"name": "Accent",
+					"color": "#0f6670"
+				},
+				{
+					"slug": "on-accent-1",
+					"name": "Text on accent",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "accent-4",
+					"name": "Accent as text",
+					"color": "light-dark(#0f5f69, #7ccdd6)"
+				}
+			]
+		}
+	}
+}

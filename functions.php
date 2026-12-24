@@ -43,6 +43,36 @@ function shaderbit_enqueue_styles() {
 add_action( 'wp_enqueue_scripts', 'shaderbit_enqueue_styles' );
 
 /**
+ * Loads the scripts for the movement of the page. Everything can be used without them.
+ */
+function shaderbit_enqueue_scripts() {
+	$version = wp_get_theme( get_template() )->get( 'Version' );
+
+	foreach ( array( 'header', 'reveal', 'masonry', 'search', 'toc' ) as $name ) {
+		wp_enqueue_script(
+			"shaderbit-$name",
+			get_theme_file_uri( "assets/js/$name.js" ),
+			array(),
+			$version,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+	}
+
+	$words = array(
+		'close' => __( 'Close search', 'shaderbit' ),
+		'send'  => __( 'Search', 'shaderbit' ),
+	);
+	wp_add_inline_script( 'shaderbit-search', 'const shaderbitSearch = ' . wp_json_encode( $words ) . ';', 'before' );
+
+	// The choice has to be known before the first paint, so this one is in the head.
+	wp_enqueue_script( 'shaderbit-color-mode', get_theme_file_uri( 'assets/js/color-mode.js' ), array(), $version, array( 'in_footer' => false ) );
+}
+add_action( 'wp_enqueue_scripts', 'shaderbit_enqueue_scripts' );
+
+/**
  * Loads each stylesheet only together with the block it belongs to.
  */
 function shaderbit_block_styles() {
@@ -52,7 +82,7 @@ function shaderbit_block_styles() {
 		'core/audio'                => array( 'blocks/core-media' ),
 		'core/avatar'               => array( 'blocks/core-author' ),
 		'core/breadcrumbs'          => array( 'blocks/core-breadcrumbs' ),
-		'core/button'               => array( 'blocks/core-button' ),
+		'core/button'               => array( 'blocks/core-button', 'components/color-mode' ),
 		'core/calendar'             => array( 'blocks/core-calendar' ),
 		'core/categories'           => array( 'blocks/core-lists' ),
 		'core/code'                 => array( 'blocks/core-text' ),
@@ -64,7 +94,7 @@ function shaderbit_block_styles() {
 		'core/file'                 => array( 'blocks/core-file' ),
 		'core/footnotes'            => array( 'blocks/core-footnotes' ),
 		'core/gallery'              => array( 'blocks/core-gallery', 'blocks/core-media' ),
-		'core/group'                => array( 'blocks/core-group', 'components/header', 'components/footer', 'components/intro', 'components/post', 'components/boxes', 'components/steps', 'components/projects', 'components/collage' ),
+		'core/group'                => array( 'blocks/core-group', 'components/header', 'components/footer', 'components/intro', 'components/post', 'components/boxes', 'components/steps', 'components/projects', 'components/collage', 'components/sidebar', 'components/article' ),
 		'core/heading'              => array( 'blocks/core-heading' ),
 		'core/image'                => array( 'blocks/core-image', 'blocks/core-media' ),
 		'core/latest-comments'      => array( 'blocks/core-lists' ),
@@ -94,6 +124,7 @@ function shaderbit_block_styles() {
 		'core/site-title'           => array( 'blocks/core-site-title' ),
 		'core/social-links'         => array( 'blocks/core-social-links' ),
 		'core/table'                => array( 'blocks/core-media', 'blocks/core-table' ),
+		'core/terms-query'          => array( 'components/topics' ),
 		'core/tabs'                 => array( 'blocks/core-tabs' ),
 		'core/tag-cloud'            => array( 'blocks/core-tag-cloud' ),
 		'core/verse'                => array( 'blocks/core-text' ),
@@ -126,6 +157,7 @@ function shaderbit_register_block_styles() {
 			'slider' => __( 'Slider', 'shaderbit' ),
 		),
 		'core/post-template' => array(
+			'masonry'  => __( 'Masonry', 'shaderbit' ),
 			'lead'     => __( 'First post large', 'shaderbit' ),
 			'projects' => __( 'Projects', 'shaderbit' ),
 			'rows'     => __( 'Rows', 'shaderbit' ),
@@ -157,3 +189,22 @@ function shaderbit_pattern_categories() {
 	register_block_pattern_category( 'shaderbit-sections', array( 'label' => __( 'Shaderbit sections', 'shaderbit' ) ) );
 }
 add_action( 'init', 'shaderbit_pattern_categories' );
+
+/**
+ * Names every search after its label. A page with two of them stays clear in a screen reader.
+ *
+ * @param string $content The rendered search block.
+ * @param array  $block   The parsed block.
+ * @return string
+ */
+function shaderbit_name_search( $content, $block ) {
+	$form  = new WP_HTML_Tag_Processor( $content );
+	$label = $block['attrs']['label'] ?? __( 'Search', 'shaderbit' );
+	if ( '' === $label || ! $form->next_tag( 'form' ) || null !== $form->get_attribute( 'aria-label' ) ) {
+		return $content;
+	}
+	// Labels are stored escaped, and the processor escapes again.
+	$form->set_attribute( 'aria-label', html_entity_decode( wp_strip_all_tags( $label ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	return $form->get_updated_html();
+}
+add_filter( 'render_block_core/search', 'shaderbit_name_search', 10, 2 );

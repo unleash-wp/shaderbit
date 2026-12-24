@@ -20,6 +20,13 @@
 					"text": "var:preset|color|accent-1"
 				}
 			}
+		},
+		"blocks": {
+			"core/icon": {
+				"color": {
+					"text": "var:preset|color|on-accent-1"
+				}
+			}
 		}
 	}
 }

@@ -4,22 +4,26 @@
 <main class="wp-block-group alignfull"><!-- wp:group {"align":"full","className":"shaderbit-intro","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull shaderbit-intro"><!-- wp:breadcrumbs {"separator":"›","align":"wide"} /-->
 
-<!-- wp:query-title {"type":"archive","align":"wide","showPrefix":false,"fontSize":"display"} /-->
+<!-- wp:query-title {"type":"archive","align":"wide","fontSize":"display"} /-->
 
 <!-- wp:term-description {"align":"wide"} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"full","className":"shaderbit-section","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull shaderbit-section"><!-- wp:query {"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"align":"wide"} -->
-<div class="wp-block-query alignwide"><!-- wp:post-template {"className":"is-style-lead","layout":{"type":"default"}} -->
+<div class="wp-block-query alignwide"><!-- wp:post-template {"className":"is-style-masonry shaderbit-lead","layout":{"type":"default"}} -->
 <!-- wp:post-featured-image /-->
 
-<!-- wp:post-date /-->
+<!-- wp:group {"className":"shaderbit-card","style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group shaderbit-card"><!-- wp:post-terms {"term":"category","className":"shaderbit-card__topic"} /-->
 
-<!-- wp:post-title {"level":2,"isLink":true,"fontSize":"card"} /-->
+<!-- wp:post-title {"level":2,"isLink":true} /-->
+
+<!-- wp:post-date {"isLink":true} /--></div>
+<!-- /wp:group -->
 <!-- /wp:post-template -->
 
-<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+<!-- wp:query-pagination {"paginationArrow":"chevron","layout":{"type":"flex","justifyContent":"space-between"}} -->
 <!-- wp:query-pagination-previous /-->
 
 <!-- wp:query-pagination-numbers /-->

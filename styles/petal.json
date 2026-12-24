@@ -1,0 +1,121 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Petal",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Background",
+					"color": "light-dark(#f2f5f8, #0d151c)"
+				},
+				{
+					"slug": "contrast",
+					"name": "Text",
+					"color": "light-dark(#13293d, #eaf1f6)"
+				},
+				{
+					"slug": "accent-5",
+					"name": "Light section",
+					"color": "light-dark(#e0e8ef, #18242e)"
+				},
+				{
+					"slug": "accent-2",
+					"name": "Soft section",
+					"color": "light-dark(#cbd8e3, #253543)"
+				},
+				{
+					"slug": "accent-3",
+					"name": "Brand",
+					"color": "#14304a"
+				},
+				{
+					"slug": "on-accent-3",
+					"name": "Text on brand",
+					"color": "#eef4f9"
+				},
+				{
+					"slug": "accent-1",
+					"name": "Accent",
+					"color": "#f4c95d"
+				},
+				{
+					"slug": "on-accent-1",
+					"name": "Text on accent",
+					"color": "#14304a"
+				},
+				{
+					"slug": "accent-4",
+					"name": "Accent as text",
+					"color": "light-dark(#6b4a00, #f4c95d)"
+				}
+			]
+		},
+		"custom": {
+			"title": {
+				"weight": "500",
+				"tracking": "-0.02em",
+				"display": {
+					"weight": "400",
+					"line": "1.1"
+				},
+				"section": {
+					"weight": "400"
+				}
+			},
+			"button": {
+				"radius": "1.5rem 0.25rem"
+			},
+			"radius": {
+				"surface": "3rem 0.5rem",
+				"field": "1rem",
+				"bar": "2rem"
+			},
+			"layout": {
+				"inset": "clamp(0.5rem, 1vw, 1rem)",
+				"panel": "inset(0 var(--wp--custom--layout--inset) round 4rem 1rem)"
+			}
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "Instrument Sans",
+					"fontFamily": "\"Instrument Sans\", \"Instrument Sans Fallback\", system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Instrument Sans",
+							"fontWeight": "400 700",
+							"fontStyle": "normal",
+							"fontStretch": "100%",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/instrument-sans.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "display",
+					"name": "Platypi",
+					"fontFamily": "Platypi, \"Platypi Fallback\", Georgia, serif",
+					"fontFace": [
+						{
+							"fontFamily": "Platypi",
+							"fontWeight": "300 800",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/platypi.woff2"
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"css": ":root { color-scheme: light dark; --shaderbit-scheme: light dark; } .wp-block-group.shaderbit-steps { gap: 1rem; } .shaderbit-steps > * { padding: 2rem; background: var(--wp--preset--color--accent-5); border-radius: var(--wp--custom--radius--surface); } .shaderbit-steps > *::before { content: none; } .wp-block-accordion { display: grid; gap: 0.75rem; border: 0; } .wp-block-accordion > .wp-block-accordion-item { padding-inline: 1.5rem; background: var(--wp--preset--color--accent-5); border: 0; border-radius: var(--wp--custom--radius--surface); } .shaderbit-footer__call .wp-block-heading { font-size: var(--wp--preset--font-size--xx-large); }"
+	}
+}

@@ -2,7 +2,7 @@
 /**
  * Title: Services page
  * Slug: shaderbit/page-services
- * Categories: shaderbit-pages, page
+ * Categories: shaderbit-pages
  * Description: Opening, services in rows, how a project runs and common questions.
  * Block Types: core/post-content
  * Post Types: page

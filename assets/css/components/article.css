@@ -1,0 +1,86 @@
+/* A post with sidebar and the pattern "Long article". */
+.wp-block-group.shaderbit-facts-line {
+	padding-block: 1.5rem;
+	border-block: var(--wp--custom--line--width) solid var(--wp--custom--line--color);
+}
+
+.shaderbit-facts-line .wp-block-icon {
+	color: var(--wp--preset--color--accent-4);
+}
+
+.shaderbit-toc ol {
+	position: relative;
+	display: grid;
+	gap: 0.75rem;
+	padding: 0;
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	list-style: none;
+	border-inline-start: 2px solid var(--wp--custom--line--color);
+}
+
+/* One mark for the whole list. The script tells it the row that is being read, and it glides there. */
+.shaderbit-toc ol::before {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: -2px;
+	height: var(--shaderbit-toc-height, 0);
+	content: "";
+	border-inline-start: 2px solid var(--wp--preset--color--accent-4);
+	opacity: var(--shaderbit-toc-seen, 0);
+	translate: 0 var(--shaderbit-toc-top, 0);
+}
+
+.shaderbit-toc a {
+	display: block;
+	padding-inline-start: 1rem;
+	color: var(--wp--custom--text--quiet);
+	text-decoration: none;
+}
+
+.shaderbit-toc a:is(:hover, [aria-current]) {
+	color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.shaderbit-toc ol::before {
+		transition: translate var(--wp--custom--motion--base) var(--wp--custom--motion--ease), height var(--wp--custom--motion--base) var(--wp--custom--motion--ease), opacity var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
+	}
+
+	.shaderbit-toc a {
+		transition: color var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
+	}
+}
+
+@media (forced-colors: active) {
+	.shaderbit-toc ol {
+		border-color: canvas;
+	}
+}
+
+.shaderbit-toc__h3 {
+	padding-inline-start: 1rem;
+}
+
+.wp-block-group.shaderbit-author {
+	padding-block: var(--wp--preset--spacing--40);
+	margin-block-start: var(--wp--preset--spacing--50);
+	border-block-start: var(--wp--custom--line--width) solid var(--wp--custom--line--color);
+}
+
+.shaderbit-author .wp-block-post-author-biography {
+	color: var(--wp--custom--text--quiet);
+}
+
+.wp-block-group.shaderbit-call {
+	padding: var(--wp--preset--spacing--40);
+}
+
+.wp-block-media-text.shaderbit-aside-picture {
+	column-gap: var(--wp--preset--spacing--40);
+}
+
+/* A heading stands closer to its own text than to the text before. */
+.shaderbit-with-toc .wp-block-post-content > :is(h2, h3) + * {
+	margin-block-start: 1rem;
+}

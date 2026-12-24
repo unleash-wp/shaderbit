@@ -1,0 +1,116 @@
+/* A normal button block with the class "shaderbit-color-mode". The script makes it a switch, without the script it is hidden. */
+:root[data-color-mode="light"] {
+	color-scheme: light;
+
+	--shaderbit-scheme: light;
+}
+
+:root[data-color-mode="dark"] {
+	color-scheme: dark;
+
+	--shaderbit-scheme: dark;
+}
+
+:root:not([data-color-mode]) body:not(.editor-styles-wrapper) .shaderbit-color-mode {
+	display: none;
+}
+
+.wp-block-button.shaderbit-color-mode > button.wp-block-button__link:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent-4);
+	outline-offset: 2px;
+}
+
+/* The text stays the name for screen readers. */
+.wp-block-button.shaderbit-color-mode > button.wp-block-button__link {
+	position: relative;
+	display: block;
+	box-sizing: border-box;
+	width: 3.5rem;
+	height: 2rem;
+	min-height: 0;
+	padding: 0;
+	overflow: hidden;
+	font-size: 0;
+	color: inherit;
+	cursor: pointer;
+	background: color-mix(in srgb, currentcolor 25%, transparent);
+	border: 0;
+	border-radius: 1rem;
+	view-transition-name: shaderbit-color-mode;
+}
+
+.shaderbit-color-mode > button.wp-block-button__link::before,
+.shaderbit-color-mode > button.wp-block-button__link::after {
+	position: absolute;
+	inset-block-start: 0.125rem;
+	inset-inline-start: 0.125rem;
+	box-sizing: border-box;
+	width: 1.75rem;
+	height: 1.75rem;
+	content: "";
+	border: 0;
+	rotate: none;
+	translate: 0 0;
+}
+
+.shaderbit-color-mode > button.wp-block-button__link::before {
+	background: var(--wp--preset--color--on-accent-3);
+	border-radius: var(--wp--custom--radius--round);
+}
+
+.shaderbit-color-mode > button.wp-block-button__link::after {
+	background: var(--wp--preset--color--accent-3);
+	mask: url("../../images/sun.svg") center / 1rem no-repeat;
+}
+
+.shaderbit-color-mode > button.wp-block-button__link[aria-checked="true"]::before,
+.shaderbit-color-mode > button.wp-block-button__link[aria-checked="true"]::after {
+	translate: calc(1.5rem * var(--shaderbit-way, 1)) 0;
+}
+
+.shaderbit-color-mode > button.wp-block-button__link[aria-checked="true"]::after {
+	mask-image: url("../../images/moon.svg");
+}
+
+/* Two elements with one name would stop the fade, and with an open menu there are two switches. */
+.shaderbit-header:has(.is-menu-open) .shaderbit-header__mode button {
+	view-transition-name: none;
+}
+
+@media (forced-colors: active) {
+	.shaderbit-color-mode > button.wp-block-button__link {
+		border: 1px solid buttontext;
+	}
+
+	.shaderbit-color-mode > button.wp-block-button__link::before {
+		forced-color-adjust: none;
+		background: buttontext;
+	}
+
+	.shaderbit-color-mode > button.wp-block-button__link::after {
+		forced-color-adjust: none;
+		background: buttonface;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.shaderbit-color-mode > button.wp-block-button__link::before,
+	.shaderbit-color-mode > button.wp-block-button__link::after {
+		transition: translate var(--wp--custom--motion--base) var(--wp--custom--motion--ease-out);
+	}
+}
+
+/* The page fades from one version to the other, only the switch keeps moving. */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: var(--wp--custom--motion--fast);
+}
+
+::view-transition-old(shaderbit-color-mode) {
+	display: none;
+}
+
+::view-transition-new(shaderbit-color-mode) {
+	animation: none;
+}

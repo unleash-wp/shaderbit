@@ -13,7 +13,7 @@
 }
 
 /* The whole card can be clicked. In the editor the link stays small. */
-main .wp-block-post-template .wp-block-post-title a::after {
+body:not(.editor-styles-wrapper) main .wp-block-post-template .wp-block-post-title a::after {
 	position: absolute;
 	inset: 0;
 	z-index: 1;
@@ -210,6 +210,143 @@ main .wp-block-post-template .wp-block-post-title a::after {
 	}
 }
 
+/* Three columns with a picture, a short text and the date. */
+.wp-block-post-template.shaderbit-news {
+	gap: var(--wp--preset--spacing--50) 2rem;
+}
+
+.shaderbit-news > .wp-block-post > * {
+	margin-block: 0;
+}
+
+.shaderbit-news > .wp-block-post > * + * {
+	margin-block-start: 0.75rem;
+}
+
+.shaderbit-news > .wp-block-post > .wp-block-post-featured-image {
+	margin-block-end: 1.25rem;
+}
+
+.shaderbit-news .wp-block-post-title {
+	font-size: var(--wp--custom--title--card--size);
+}
+
+/* A wall of pictures of different height. The text stands on the picture, or on a color if there is none. */
+.wp-block-post-template.is-style-masonry {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(20rem, 30%)), 1fr));
+	gap: 1rem;
+	align-items: start;
+}
+
+/* The script gives every card its number of rows. */
+.wp-block-post-template.is-style-masonry.is-packed {
+	grid-auto-flow: dense;
+	grid-auto-rows: 4px;
+	row-gap: 0;
+}
+
+.wp-block-post-template.is-style-masonry > .wp-block-post {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	margin-block: 0;
+	overflow: clip;
+	color: var(--wp--preset--color--on-accent-3);
+	background-color: var(--wp--preset--color--accent-3);
+	border-radius: var(--wp--custom--radius--surface);
+	color-scheme: dark;
+}
+
+.wp-block-post-template.is-style-masonry > .wp-block-post > * {
+	grid-row: 1;
+	grid-column: 1;
+	margin-block: 0;
+}
+
+.wp-block-post-template.is-style-masonry .wp-block-post-featured-image img {
+	display: block;
+	width: 100%;
+	min-height: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+.wp-block-post-template.is-style-masonry > :nth-child(3n) .wp-block-post-featured-image img {
+	aspect-ratio: 4 / 5;
+}
+
+.wp-block-post-template.is-style-masonry > :nth-child(4n + 2) .wp-block-post-featured-image img {
+	aspect-ratio: 2 / 3;
+}
+
+.wp-block-post-template.is-style-masonry .wp-block-post-featured-image::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+	background: var(--wp--preset--gradient--veil-foot);
+}
+
+.wp-block-post-template.is-style-masonry .wp-block-post-title {
+	font-size: var(--wp--custom--title--card--size);
+	overflow-wrap: anywhere;
+}
+
+.wp-block-post-template.is-style-masonry .wp-block-post-title a:focus-visible::after {
+	outline-offset: -0.5rem;
+}
+
+.shaderbit-card {
+	z-index: 1;
+	align-self: end;
+	padding: 1.5rem;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.shaderbit-card > :is(div, h2, time) {
+	color: inherit;
+}
+
+.wp-block-post:not(:has(> .wp-block-post-featured-image)) > .shaderbit-card {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	justify-content: end;
+	min-height: 18rem;
+}
+
+/* The first post is twice as wide as the others. */
+@media (min-width: 48rem) {
+	.shaderbit-lead.is-style-masonry > .wp-block-post:first-child {
+		grid-column: span 2;
+	}
+
+	.shaderbit-lead.is-style-masonry > .wp-block-post:first-child .wp-block-post-featured-image img {
+		aspect-ratio: 8 / 5;
+	}
+
+	.shaderbit-lead.is-style-masonry > .wp-block-post:first-child > .shaderbit-card {
+		max-width: 40rem;
+		padding: 2rem;
+	}
+
+	.shaderbit-lead.is-style-masonry > .wp-block-post:first-child .wp-block-post-title {
+		font-size: var(--wp--preset--font-size--x-large);
+	}
+}
+
+/* One topic is enough on a card, and it stays a link of its own. */
+.shaderbit-card__topic > :not(a:first-of-type) {
+	display: none;
+}
+
+/* The date leads to the post as well, for posts without a title. */
+.wp-block-post-template :is(.shaderbit-card__topic, .wp-block-post-date) a {
+	position: relative;
+	z-index: 2;
+	color: inherit;
+	text-decoration: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	.wp-block-post-template .wp-block-post-featured-image img {
 		transition: scale var(--wp--custom--motion--slow) var(--wp--custom--motion--ease-out);
@@ -217,5 +354,14 @@ main .wp-block-post-template .wp-block-post-title a::after {
 
 	.wp-block-post-template > .wp-block-post:hover .wp-block-post-featured-image img {
 		scale: 1.06;
+	}
+
+	.wp-block-post-template.is-style-masonry .wp-block-post-featured-image img {
+		transition: scale var(--wp--custom--motion--base) var(--wp--custom--motion--ease-out);
+	}
+
+	/* Picture and title answer together, whichever of them is under the pointer. */
+	.wp-block-post-template.is-style-masonry > .wp-block-post:hover .wp-block-post-featured-image img {
+		scale: 1.04;
 	}
 }

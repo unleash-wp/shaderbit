@@ -1,10 +1,12 @@
 === Shaderbit ===
-Contributors: unleashwp
+Contributors: unleashwp, Benjamin_Zekavica
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Tags: portfolio, blog, one-column, two-columns, right-sidebar, grid-layout, wide-blocks, block-patterns, block-styles, full-site-editing, style-variations, template-editing, editor-style, custom-colors, custom-menu, featured-images, translation-ready
 
 A quiet block theme for architects, studios and craft businesses, with large headings, fine lines and wide pictures.
 
@@ -14,7 +16,7 @@ Shaderbit is a block theme for offices that show their work in pictures: archite
 
 Everything in the theme is made of the blocks that come with WordPress. You change texts, pictures, menus, colors and fonts in the editor. The theme needs no plugin.
 
-The theme brings patterns for whole pages (home, services, office, contact, project) and for single sections. There are four headers and three footers. Six style variations change the character of the whole site, and you can also change only the colors or only the fonts. The standard style follows the light or dark setting of the device of your visitor. Choose the variation Day or Night if your site should always be light or always be dark.
+The theme brings patterns for whole pages (home, services, office, contact, project) and for single sections. There are four headers and three footers. Nine style variations change the character of the whole site. Pebble, Parade and Petal are drawn with round corners: sections become panels and the header floats. You can also change only the colors or only the fonts. The standard style follows the light or dark setting of the device of your visitor. With the switch in the header visitors choose the other one, and the theme remembers it. Choose the variation Day or Night if your site should always be light or always be dark.
 
 == Installation ==
 
@@ -34,11 +36,35 @@ Write a post for each project and give it a category, for example "Projects". Ch
 
 = Can I keep the header light or dark? =
 
-Yes. Open Appearance, Editor, Styles and choose the variation Day or Night.
+Yes. Open Appearance, Editor, Styles and choose the variation Day or Night. The switch in the header then disappears, because there is nothing left to choose.
+
+= Can I stop the header from staying at the top? =
+
+Yes. Open the header in the editor, select its outer group and set "Position" to "Default" in the block settings. The header then scrolls away with the page.
 
 = The menu shows all my pages. How do I change that? =
 
 As long as you have no menu, WordPress lists your pages. Select the Navigation block in the header and create a menu of your own.
+
+= How do I write a long article like the one in the preview? =
+
+Add a new post and insert the pattern "Long article". Then choose the template "Post with sidebar". The sidebar holds a search, the latest posts, topics, tags, comments and the archive. On wide screens a table of contents stands beside the text. It is made of the headings of your post, and it only appears when there are at least two.
+
+= How do I change the design of the blog? =
+
+Open Appearance, Editor, Templates and choose "Blog Home". In the settings of the template you find five designs: a wall of pictures, a magazine, three columns, a list and a blog with sidebar. For archives, choose the list of posts and one of its styles.
+
+= How do I change the sidebar? =
+
+Open Appearance, Editor, Patterns and choose the template part "Sidebar". Every part of it is a normal block that you can move, change or remove.
+
+= Can I change or hide a block on phones only? =
+
+Yes, the editor of WordPress can do that. From WordPress 7.1 on the theme sets the limits to 600 pixels for phones and 1023 pixels for tablets, which fit its own layouts.
+
+= What do the scripts of the theme do? =
+
+They switch between light and dark colors. They show the header again when a visitor scrolls up, let sections fade in, close the gaps between the cards of the blog, label the buttons of the search and fill the table of contents. They load nothing from other servers and save only the choice between light and dark, in the browser of the visitor. Without JavaScript all content stays readable, and the menu shows its links in rows. Submenus then open with the pointer or the Tab key. Visitors who prefer less motion see no animations.
 
 == Changelog ==
 
@@ -61,7 +87,17 @@ Copyright 2022 The Instrument Sans Project Authors
 License: SIL Open Font License 1.1, see assets/fonts/instrument-sans-OFL.txt
 Source: https://github.com/Instrument/instrument-sans
 
-Drawing of a house (assets/images/house.svg)
+Jost font (assets/fonts/jost.woff2)
+Copyright 2020 The Jost Project Authors
+License: SIL Open Font License 1.1, see assets/fonts/jost-OFL.txt
+Source: https://github.com/indestructible-type/Jost
+
+Platypi font (assets/fonts/platypi.woff2)
+Copyright 2022 The Platypi Project Authors
+License: SIL Open Font License 1.1, see assets/fonts/platypi-OFL.txt
+Source: https://github.com/d-sargent/platypi
+
+Drawing of a house (assets/images/house.svg), signs for light and dark (assets/images/sun.svg, assets/images/moon.svg)
 Copyright 2026 UnleashWP
 License: GPLv2 or later
 

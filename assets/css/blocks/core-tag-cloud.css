@@ -12,6 +12,11 @@
 	text-underline-offset: 0.25em;
 }
 
+/* Core writes the size into each link and starts at 8pt. Rare tags stay readable, the larger ones keep their size. */
+.wp-block-tag-cloud a:is([style*="font-size: 8pt"], [style*="font-size: 8."], [style*="font-size: 9pt"], [style*="font-size: 9."], [style*="font-size: 10pt"], [style*="font-size: 10."])[style*="pt"] {
+	font-size: var(--wp--preset--font-size--x-small) !important;
+}
+
 .wp-block-tag-cloud a:hover {
 	text-decoration-color: currentcolor;
 }
@@ -23,9 +28,6 @@
 
 .wp-block-tag-cloud.is-style-outline a {
 	padding: 0.5rem 1rem;
+	border-radius: var(--wp--custom--button--radius);
 	border-color: var(--wp--custom--line--color);
-}
-
-.wp-block-tag-cloud.is-style-outline a:hover {
-	border-color: currentcolor;
 }

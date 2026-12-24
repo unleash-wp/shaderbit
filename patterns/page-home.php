@@ -2,7 +2,7 @@
 /**
  * Title: Home page
  * Slug: shaderbit/page-home
- * Categories: shaderbit-pages, page
+ * Categories: shaderbit-pages
  * Description: Opening with a large picture, services, projects, steps, people and the latest posts.
  * Block Types: core/post-content
  * Post Types: page

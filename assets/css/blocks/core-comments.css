@@ -69,12 +69,21 @@
 .wp-block-post-comments-form .comment-form :is(input:not([type="submit"], [type="checkbox"]), textarea) {
 	padding: 0.75rem 1rem;
 	font: inherit;
-	border-color: currentcolor;
+	background: var(--wp--preset--color--accent-5);
+	border: 1px solid color-mix(in srgb, currentcolor 60%, transparent);
+	border-radius: var(--wp--custom--radius--field);
 }
 
 .wp-block-post-comments-form .comment-form textarea {
-	min-height: 10rem;
+	display: block;
+	height: auto;
+	min-height: 9rem;
+	field-sizing: content;
 	resize: vertical;
+}
+
+.wp-block-post-comments-form .comment-form :is(input:not([type="submit"], [type="checkbox"]), textarea):focus-visible {
+	border-color: var(--wp--preset--color--accent-4);
 }
 
 .wp-block-post-comments-form .comment-form-cookies-consent {

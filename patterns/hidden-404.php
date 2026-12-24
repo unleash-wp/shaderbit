@@ -18,7 +18,7 @@
 <p class="is-style-lead"><?php esc_html_e( 'It may have moved, or the address has a typing error. Search for it or start again on the home page.', 'shaderbit' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'shaderbit' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search this site', 'shaderbit' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'shaderbit' ); ?>"} /-->
+<!-- wp:search {"label":"<?php esc_attr_e( 'Search this site', 'shaderbit' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search this site', 'shaderbit' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'shaderbit' ); ?>"} /-->
 
 <!-- wp:buttons {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->

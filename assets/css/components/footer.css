@@ -28,7 +28,7 @@
 	padding: 3rem var(--wp--style--root--padding-left);
 	margin-block: 0;
 	font-size: var(--wp--preset--font-size--small);
-	line-height: var(--wp--custom--text--list);
+	line-height: 1.5;
 }
 
 .shaderbit-footer__cell:is(:first-child, :last-child) {
@@ -47,10 +47,6 @@
 	font-weight: var(--wp--custom--text--medium);
 	letter-spacing: 0;
 	color: var(--wp--custom--text--quiet);
-}
-
-.shaderbit-footer__cell a:not(:hover, .wp-block-navigation-item__content) {
-	text-decoration-color: transparent;
 }
 
 .wp-block-group.shaderbit-footer__end {

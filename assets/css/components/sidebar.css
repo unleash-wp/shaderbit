@@ -1,0 +1,89 @@
+/* The blog and a post beside the sidebar. */
+.shaderbit-with-sidebar > .wp-block-column {
+	min-width: 0;
+}
+
+/* The column sets the width here, not the page. */
+.shaderbit-with-sidebar > .wp-block-column:nth-last-child(2) :is(.has-global-padding, .alignfull, .alignwide) {
+	max-width: none;
+	padding-inline: 0;
+	margin-inline: 0;
+}
+
+.shaderbit-with-sidebar > .wp-block-column:nth-last-child(2) .has-global-padding > * {
+	max-width: none;
+}
+
+@media (min-width: 48.875rem) {
+	.shaderbit-with-sidebar > .wp-block-column:last-child {
+		flex-grow: 0;
+	}
+}
+
+.shaderbit-sidebar__part + .shaderbit-sidebar__part {
+	padding-block-start: var(--wp--preset--spacing--40);
+	border-block-start: var(--wp--custom--line--width) solid var(--wp--custom--line--color);
+}
+
+.shaderbit-sidebar :is(.wp-block-search, .wp-block-archives-dropdown select) {
+	width: 100%;
+}
+
+/* Contents, article and sidebar. On smaller screens the contents stand above the article. */
+@media (min-width: 48.875rem) {
+	.wp-block-columns.shaderbit-with-toc {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 20rem;
+	}
+
+	.shaderbit-with-toc > .wp-block-column:last-child {
+		grid-row: 1 / span 2;
+		grid-column: 2;
+	}
+}
+
+@media (min-width: 80rem) {
+	.wp-block-columns.shaderbit-with-toc {
+		grid-template-columns: 14rem minmax(0, 1fr) 18rem;
+	}
+
+	.shaderbit-with-toc > .wp-block-column:last-child {
+		grid-row: 1;
+		grid-column: 3;
+	}
+
+	.shaderbit-toc {
+		position: sticky;
+		inset-block-start: calc(7rem + var(--shaderbit-bar, 0rem));
+		max-height: calc(100vh - 9rem - var(--shaderbit-bar, 0rem));
+		overflow-y: auto;
+		scrollbar-width: thin;
+	}
+}
+
+/* The script fills the list on the page, in the editor it stays empty and visible. */
+body:not(.editor-styles-wrapper) .shaderbit-with-toc > .wp-block-column:first-child:not(:has(.is-filled)) {
+	display: none;
+}
+
+@media (min-width: 80rem) {
+	body:not(.editor-styles-wrapper) .shaderbit-with-toc:not(:has(.shaderbit-toc.is-filled)) {
+		grid-template-columns: minmax(0, 1fr) 18rem;
+	}
+
+	body:not(.editor-styles-wrapper) .shaderbit-with-toc:not(:has(.shaderbit-toc.is-filled)) > .wp-block-column:last-child {
+		grid-column: 2;
+	}
+}
+
+/* A new site has no tags and topics yet. A heading over nothing stays away. */
+.shaderbit-sidebar__part:not(:has(> :nth-child(2), > .wp-block-search)),
+.shaderbit-sidebar__part:has(> .shaderbit-topics):not(:has(li)) {
+	display: none;
+}
+
+/* The search brings its own line. */
+.shaderbit-sidebar__part:has(> .wp-block-search) + .shaderbit-sidebar__part {
+	padding-block-start: 0;
+	border-block-start: 0;
+}

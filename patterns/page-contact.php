@@ -2,7 +2,7 @@
 /**
  * Title: Contact page
  * Slug: shaderbit/page-contact
- * Categories: shaderbit-pages, page
+ * Categories: shaderbit-pages
  * Description: Opening, contact details in large type and the way to the office.
  * Block Types: core/post-content
  * Post Types: page

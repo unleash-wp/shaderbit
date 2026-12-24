@@ -1,5 +1,5 @@
 {
-	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
 	"version": 3,
 	"settings": {
 		"appearanceTools": true,
@@ -247,13 +247,23 @@
 				"easeOut": "cubic-bezier(0.2, 0.7, 0.2, 1)"
 			},
 			"submenu": {
-				"ground": "light-dark(#f6f6f6, #262626)",
-				"line": "light-dark(#dedede, #3d3d3d)"
+				"ground": "light-dark(color-mix(in srgb, var(--wp--preset--color--accent-5) 40%, var(--wp--preset--color--base)), var(--wp--preset--color--accent-5))",
+				"line": "var(--wp--preset--color--accent-2)"
 			},
 			"radius": {
 				"round": "50%",
-				"surface": "0"
+				"surface": "0",
+				"field": "0",
+				"bar": "0"
+			},
+			"layout": {
+				"inset": "0rem",
+				"panel": "none"
 			}
+		},
+		"viewport": {
+			"mobile": "600px",
+			"tablet": "1023px"
 		}
 	},
 	"styles": {
@@ -348,6 +358,11 @@
 			}
 		},
 		"blocks": {
+			"core/icon": {
+				"color": {
+					"text": "var:preset|color|accent-4"
+				}
+			},
 			"core/site-title": {
 				"typography": {
 					"fontFamily": "var:preset|font-family|display",
@@ -446,7 +461,12 @@
 					"fontSize": "var:preset|font-size|small"
 				},
 				"spacing": {
-					"padding": "var:preset|spacing|40"
+					"padding": {
+						"top": "var:preset|spacing|40",
+						"right": "var:preset|spacing|40",
+						"bottom": "var:preset|spacing|40",
+						"left": "var:preset|spacing|40"
+					}
 				}
 			},
 			"core/preformatted": {
@@ -486,9 +506,15 @@
 					"lineHeight": "var:custom|text|list",
 					"letterSpacing": "0"
 				}
+			},
+			"core/post-time-to-read": {
+				"typography": {
+					"fontSize": "var:preset|font-size|small",
+					"lineHeight": "var:custom|text|list"
+				}
 			}
 		},
-		"css": ":root { color-scheme: light dark; }"
+		"css": ":root { color-scheme: light dark; --shaderbit-scheme: light dark; }"
 	},
 	"templateParts": [
 		{
@@ -515,6 +541,16 @@
 			"name": "footer-compact",
 			"title": "Footer, compact",
 			"area": "footer"
+		},
+		{
+			"name": "navigation-overlay",
+			"title": "Menu on small screens",
+			"area": "navigation-overlay"
+		},
+		{
+			"name": "sidebar",
+			"title": "Sidebar",
+			"area": "uncategorized"
 		}
 	],
 	"customTemplates": [
@@ -535,6 +571,13 @@
 		{
 			"name": "project",
 			"title": "Project",
+			"postTypes": [
+				"post"
+			]
+		},
+		{
+			"name": "single-sidebar",
+			"title": "Post with sidebar",
 			"postTypes": [
 				"post"
 			]

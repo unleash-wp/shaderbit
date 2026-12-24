@@ -1,0 +1,3 @@
+# Only for GitHub, not part of the ZIP for WordPress.org.
+/README.md export-ignore
+/.gitattributes export-ignore

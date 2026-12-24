@@ -11,10 +11,6 @@
 	text-decoration: none;
 }
 
-.wp-block-breadcrumbs a:hover {
-	text-decoration: underline;
-}
-
 .wp-block-breadcrumbs [aria-current] {
 	font-weight: var(--wp--custom--text--strong);
 }

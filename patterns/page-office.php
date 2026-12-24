@@ -2,7 +2,7 @@
 /**
  * Title: Office page
  * Slug: shaderbit/page-office
- * Categories: shaderbit-pages, page
+ * Categories: shaderbit-pages
  * Description: Opening, the story of the office, a quote, the people and questions.
  * Block Types: core/post-content
  * Post Types: page

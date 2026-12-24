@@ -54,6 +54,6 @@
 		}
 	},
 	"styles": {
-		"css": ":root { color-scheme: light; }"
+		"css": ":root { color-scheme: light; --shaderbit-scheme: light; }"
 	}
 }

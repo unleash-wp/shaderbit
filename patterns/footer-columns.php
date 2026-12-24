@@ -27,12 +27,12 @@
 <!-- /wp:social-links --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"shaderbit-footer__cell","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<!-- wp:group {"className":"shaderbit-footer__cell","style":{"spacing":{"blockGap":"1.25rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group shaderbit-footer__cell"><!-- wp:heading {"level":3,"className":"shaderbit-footer__label","fontSize":"small"} -->
 <h3 class="wp-block-heading shaderbit-footer__label has-small-font-size"><?php esc_html_e( 'Office', 'shaderbit' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:navigation {"overlayMenu":"never","style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"flex","orientation":"vertical"},"ariaLabel":"<?php esc_attr_e( 'Office', 'shaderbit' ); ?>"} -->
+<!-- wp:navigation {"overlayMenu":"never","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"flex","orientation":"vertical"},"ariaLabel":"<?php esc_attr_e( 'Office', 'shaderbit' ); ?>"} -->
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Projects', 'shaderbit' ); ?>","url":"#"} /-->
 
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'The office', 'shaderbit' ); ?>","url":"#"} /-->
@@ -43,12 +43,12 @@
 <!-- /wp:navigation --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"shaderbit-footer__cell","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<!-- wp:group {"className":"shaderbit-footer__cell","style":{"spacing":{"blockGap":"1.25rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group shaderbit-footer__cell"><!-- wp:heading {"level":3,"className":"shaderbit-footer__label","fontSize":"small"} -->
 <h3 class="wp-block-heading shaderbit-footer__label has-small-font-size"><?php esc_html_e( 'Services', 'shaderbit' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:navigation {"overlayMenu":"never","style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"flex","orientation":"vertical"},"ariaLabel":"<?php esc_attr_e( 'Services', 'shaderbit' ); ?>"} -->
+<!-- wp:navigation {"overlayMenu":"never","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"flex","orientation":"vertical"},"ariaLabel":"<?php esc_attr_e( 'Services', 'shaderbit' ); ?>"} -->
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'New buildings', 'shaderbit' ); ?>","url":"#"} /-->
 
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Conversions', 'shaderbit' ); ?>","url":"#"} /-->
@@ -59,7 +59,7 @@
 <!-- /wp:navigation --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"shaderbit-footer__cell","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<!-- wp:group {"className":"shaderbit-footer__cell","style":{"spacing":{"blockGap":"1.25rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group shaderbit-footer__cell"><!-- wp:heading {"level":3,"className":"shaderbit-footer__label","fontSize":"small"} -->
 <h3 class="wp-block-heading shaderbit-footer__label has-small-font-size"><?php esc_html_e( 'Contact', 'shaderbit' ); ?></h3>
 <!-- /wp:heading -->

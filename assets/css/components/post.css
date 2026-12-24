@@ -43,10 +43,6 @@
 	border: var(--wp--custom--line--width) solid var(--wp--custom--line--color);
 }
 
-.wp-block-post-terms.is-style-tags a:hover {
-	border-color: currentcolor;
-}
-
 .shaderbit-neighbours {
 	padding-block: var(--wp--preset--spacing--50);
 }

@@ -7,9 +7,33 @@
 	border-block-start: var(--wp--custom--line--width) solid var(--wp--custom--line--color);
 }
 
+/* The row of the answer grows from nothing to its full height. Core hides a closed answer with the attribute. */
+.wp-block-accordion-item {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+}
+
+.wp-block-accordion-item:has(> .wp-block-accordion-panel[hidden]) {
+	grid-template-rows: auto 0fr;
+}
+
+.wp-block-accordion-item > .wp-block-accordion-panel {
+	min-height: 0;
+	overflow: clip;
+}
+
+.wp-block-accordion-item > .wp-block-accordion-panel[hidden] {
+	opacity: 0;
+}
+
 .wp-block-accordion-heading .wp-block-accordion-heading__toggle {
 	gap: 2rem;
-	padding-block: 1.5rem;
+	box-sizing: border-box;
+	width: calc(100% + 2 * 1rem);
+	padding: 1.5rem 1rem;
+	margin-inline: -1rem;
 	overflow: visible;
 }
 
@@ -53,6 +77,7 @@
 	transform: none;
 }
 
+.wp-block-accordion-item.is-open > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon::before,
 .wp-block-accordion-item.is-open > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon::after {
 	rotate: 180deg;
 }
@@ -76,7 +101,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+	.wp-block-accordion-heading__toggle-icon::before,
 	.wp-block-accordion-heading__toggle-icon::after {
 		transition: rotate var(--wp--custom--motion--base) var(--wp--custom--motion--ease-out);
+	}
+
+	.wp-block-accordion-item {
+		transition: grid-template-rows var(--wp--custom--motion--base) var(--wp--custom--motion--ease-out);
+	}
+
+	.wp-block-accordion-item > .wp-block-accordion-panel {
+		transition: opacity var(--wp--custom--motion--fast) var(--wp--custom--motion--ease), content-visibility var(--wp--custom--motion--base) allow-discrete;
+	}
+
+	.wp-block-accordion-heading__toggle {
+		transition: color var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
 	}
 }

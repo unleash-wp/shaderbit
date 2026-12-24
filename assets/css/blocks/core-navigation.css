@@ -20,8 +20,15 @@
 
 .wp-block-navigation .has-child .wp-block-navigation__submenu-container {
 	color: var(--wp--preset--color--contrast);
+	color-scheme: var(--shaderbit-scheme, light dark); /* Also on a dark section the submenu follows the visitor. */
 	background-color: var(--wp--custom--submenu--ground);
 	border-color: var(--wp--custom--submenu--line);
+	border-radius: var(--wp--custom--radius--field);
+}
+
+/* The rows get the ground of the menu from WordPress and would stick out of its round corners. */
+.wp-block-navigation .has-child .wp-block-navigation__submenu-container > .wp-block-navigation-item {
+	background-color: transparent;
 }
 
 .wp-block-navigation__responsive-container-open,

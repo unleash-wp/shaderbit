@@ -11,7 +11,7 @@
  */
 
 ?>
-<!-- wp:group {"align":"full","className":"shaderbit-header","backgroundColor":"base","layout":{"type":"constrained"}} -->
+<!-- wp:group {"align":"full","className":"shaderbit-header","style":{"position":{"type":"sticky","top":"0px"}},"backgroundColor":"base","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull shaderbit-header has-base-background-color has-background"><!-- wp:group {"align":"wide","className":"shaderbit-header__inner shaderbit-header__inner\u002d\u002dcentered","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide shaderbit-header__inner shaderbit-header__inner--centered"><!-- wp:group {"style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group"><!-- wp:site-logo {"width":48} /-->
@@ -19,6 +19,16 @@
 <!-- wp:site-title {"level":0,"className":"is-style-mark"} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:navigation {"icon":"menu","className":"shaderbit-header__nav","style":{"spacing":{"blockGap":"2.25rem"}},"layout":{"type":"flex","justifyContent":"center"},"ariaLabel":"<?php esc_attr_e( 'Main menu', 'shaderbit' ); ?>"} /--></div>
+<!-- wp:navigation {"icon":"menu","overlay":"navigation-overlay","className":"shaderbit-header__nav","style":{"spacing":{"blockGap":"clamp(1rem, 2vw, 2.25rem)"}},"layout":{"type":"flex","justifyContent":"center"},"ariaLabel":"<?php esc_attr_e( 'Main menu', 'shaderbit' ); ?>"} /-->
+
+<!-- wp:group {"className":"shaderbit-header__end","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group shaderbit-header__end"><!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'shaderbit' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search this site', 'shaderbit' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'shaderbit' ); ?>","buttonPosition":"button-only","buttonUseIcon":true,"className":"shaderbit-header__search"} /-->
+
+<!-- wp:buttons {"className":"shaderbit-header__mode"} -->
+<div class="wp-block-buttons shaderbit-header__mode"><!-- wp:button {"tagName":"button","className":"shaderbit-color-mode"} -->
+<div class="wp-block-button shaderbit-color-mode"><button type="button" class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Dark colors', 'shaderbit' ); ?></button></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

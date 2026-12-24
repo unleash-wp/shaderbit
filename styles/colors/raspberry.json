@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Raspberry",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Background",
+					"color": "light-dark(#ffffff, #151113)"
+				},
+				{
+					"slug": "contrast",
+					"name": "Text",
+					"color": "light-dark(#211519, #f4edf0)"
+				},
+				{
+					"slug": "accent-5",
+					"name": "Light section",
+					"color": "light-dark(#efe5e9, #261d21)"
+				},
+				{
+					"slug": "accent-2",
+					"name": "Soft section",
+					"color": "light-dark(#e2d1d8, #37292f)"
+				},
+				{
+					"slug": "accent-3",
+					"name": "Brand",
+					"color": "#361522"
+				},
+				{
+					"slug": "on-accent-3",
+					"name": "Text on brand",
+					"color": "#f9f0f3"
+				},
+				{
+					"slug": "accent-1",
+					"name": "Accent",
+					"color": "#ad2350"
+				},
+				{
+					"slug": "on-accent-1",
+					"name": "Text on accent",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "accent-4",
+					"name": "Accent as text",
+					"color": "light-dark(#a11f49, #f39ab6)"
+				}
+			]
+		}
+	}
+}
