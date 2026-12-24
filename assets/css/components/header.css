@@ -49,22 +49,22 @@
 }
 
 /* If the page starts with a picture, the bar lies on it and gets its ground as soon as the page moves. */
-.wp-block-template-part:has(> .shaderbit-header--over):has(+ main > .wp-block-cover:first-child, + main .wp-block-post-content > .wp-block-cover:first-child) {
+.wp-block-template-part:has(> .shaderbit-header--over):has(+ main > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background), + main .wp-block-post-content > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background)) {
 	position: absolute;
 	inset-inline: 0;
 }
 
-.wp-block-template-part:has(+ main > .wp-block-cover:first-child, + main .wp-block-post-content > .wp-block-cover:first-child) > .shaderbit-header--over {
+.wp-block-template-part:has(+ main > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background), + main .wp-block-post-content > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background)) > .shaderbit-header--over {
 	background-color: transparent;
 }
 
 @supports (animation-timeline: scroll()) {
-	.wp-block-template-part:has(> .shaderbit-header--over):has(+ main > .wp-block-cover:first-child, + main .wp-block-post-content > .wp-block-cover:first-child) {
+	.wp-block-template-part:has(> .shaderbit-header--over):has(+ main > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background), + main .wp-block-post-content > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background)) {
 		position: sticky;
 		height: 0;
 	}
 
-	.wp-block-template-part:has(+ main > .wp-block-cover:first-child, + main .wp-block-post-content > .wp-block-cover:first-child) > .shaderbit-header--over {
+	.wp-block-template-part:has(+ main > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background), + main .wp-block-post-content > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background)) > .shaderbit-header--over {
 		animation: shaderbit-ground linear both;
 		animation-timeline: scroll(root);
 		animation-range: 4rem 12rem;
